@@ -167,6 +167,18 @@ input[type=range]{width:140px;accent-color:var(--red)}
   $('mFade').addEventListener('click', () => setMode('fade'));
   $('home').addEventListener('click', () => map.setView(HOME, Z));
 
+  // Torre Matilde, and the medieval castle that probably stood nearby
+  L.circleMarker([43.8662, 10.2536], { radius: 9, color: '#fff', weight: 2, fillColor: '#e4002b', fillOpacity: 1 })
+    .addTo(map)
+    .bindTooltip('Torre Matilde')
+    .bindPopup(
+      '<strong>Torre Matilde</strong> (1534–1542)<br>' +
+      'Bastione costruito dalla Repubblica di Lucca alla foce della Fossa della Selice, oggi canale Burlamacca, ' +
+      'con le pietre del recinto del <em>vecchio castello</em>, demolito in parte. ' +
+      'Il castello medievale (Castrum de Via Regia, citato al 1172) stava probabilmente in questa zona, ' +
+      'ma il punto esatto non è documentato.'
+    );
+
   setLayer($('layer').value);
   clip();
 }
